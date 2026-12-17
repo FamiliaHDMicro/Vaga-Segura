@@ -21,21 +21,33 @@ O dinheiro de cada pagamento vai **direto para a conta Mercado Pago do organizad
 - **Pagamento fora das regras** (duplicado, depois de perder a vaga sem haver vaga livre) vira "a devolver" e aparece para o organizador devolver com um clique, sem contar como recebido.
 - Excursoes so aparecem para venda com custos previstos informados.
 
+## Arquitetura (o Worker fica nos bastidores)
+
+```
+cliente -> https://NOME.pages.dev  (site + pasta site/functions)
+                |  /api/*  (service binding "API")
+                v
+          Worker privado "vaga-segura-api" (sem URL publica) -> banco D1
+```
+
+- `site/` = projeto **Pages** (o que o publico acessa; depois voce liga seu dominio proprio aqui).
+- raiz = **Worker privado** da API (`workers_dev = false`): so o Pages consegue chamar.
+- O Mercado Pago chama `https://SEU-ENDERECO-PAGES/api/mp/webhook`, que o Pages repassa ao Worker.
+
 ## Passo a passo
 
-```
-npm install
-npx wrangler login
-npx wrangler d1 create excursao-db        # copie o database_id para o wrangler.toml
-npm run db:remote                          # cria as tabelas (--remote!)
-npx wrangler secret put ADMIN_TOKEN        # codigo do organizador (longo)
-npx wrangler secret put STAFF_TOKEN        # opcional: codigo so de check-in (motorista/guia)
-npx wrangler secret put MP_ACCESS_TOKEN    # credencial de producao do Mercado Pago
-npx wrangler secret put MP_WEBHOOK_SECRET  # assinatura secreta do webhook
-npm run deploy
-```
+1. Banco (uma vez): `npx wrangler d1 create excursao-db` (ou crie no painel), coloque o `database_id` no `wrangler.toml` da raiz e rode `npm run db:remote`.
+2. Segredos do Worker: `npx wrangler secret put ADMIN_TOKEN` (e `STAFF_TOKEN`, `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`).
+3. Publique o Worker privado (na raiz do repositorio): `npx wrangler deploy`.
+4. Pages (painel Cloudflare, Workers & Pages > seu projeto Pages > Settings):
+   - Build: **Root directory** = `site`, **Build command** vazio, **Build output directory** = `public`.
+   - Confira que o `name` em `site/wrangler.toml` e igual ao nome do projeto Pages.
+   - Faca um novo deploy (push no Git).
+5. Teste `https://NOME.pages.dev`: a aba Organizador deve aceitar seu `ADMIN_TOKEN`.
+6. Dominio proprio (opcional): projeto Pages > Custom domains.
+7. No painel do Mercado Pago (Webhooks), cadastre `https://SEU-ENDERECO/api/mp/webhook`, evento **Pagamentos**.
 
-No painel do Mercado Pago (Suas integracoes > Webhooks) cadastre `https://SEU-DOMINIO/api/mp/webhook` com o evento **Pagamentos**.
+Se o Pages mostrar erro 500/1101 nas chamadas `/api`, o Worker `vaga-segura-api` ainda nao foi publicado ou o nome do service binding nao confere.
 
 ## Testar sem Mercado Pago
 
@@ -47,7 +59,7 @@ npm run dev
 
 Com `DEV_MODE=1` nao ha cobranca real e existe `POST /api/admin/bookings/:id/mark-paid?kind=deposit|balance` para simular o pagamento. **Nunca use DEV_MODE em producao.**
 
-`npm test` roda 53 verificacoes da API contra um SQLite real (Node 20+ e python3). As telas (`public/app.js`) tiveram so checagem de sintaxe: teste no navegador antes de publicar.
+`npm test` roda 53 verificacoes da API contra um SQLite real (Node 20+ e python3). As telas (`site/public/app.js`) tiveram so checagem de sintaxe: teste no navegador antes de publicar.
 
 ## Git
 
@@ -57,15 +69,15 @@ git branch -M main
 git remote add origin https://github.com/SEU-USUARIO/excursao-app.git
 git push -u origin main
 ```
-Use repositorio privado. `.dev.vars` ja esta no `.gitignore`. Para deploy automatico, conecte o repositorio em Workers & Pages > Create > Import a repository (e nao como projeto Pages).
+Use repositorio privado. `.dev.vars` ja esta no `.gitignore`. O projeto Pages faz deploy automatico a cada push; o Worker privado se publica com `npx wrangler deploy`.
 
 ## Seguranca
 
 - `/api/admin/*` exige `ADMIN_TOKEN`; `/api/staff/*` aceita tambem `STAFF_TOKEN` (so check-in). Comparacao em tempo constante.
 - O QR so existe para reservas totalmente pagas e vale uma vez; o admin ve so o inicio do codigo. Ingresso acessado por link com chave secreta (o link vai pelo WhatsApp do organizador ao passageiro: trate-o como senha).
 - Vagas reservadas de forma atomica no banco. Webhook confere valor, moeda e assinatura.
-- Site sem `innerHTML` com dado nao tratado, CSP restritiva em `public/_headers`, sem CORS aberto.
-- O gerador de QR vem do jsDelivr (`qrcode-generator@1.4.4`). Para independencia total, baixe para `public/vendor/qrcode.js`, ajuste o `src` em `public/app.js` e retire o dominio da CSP.
+- Site sem `innerHTML` com dado nao tratado, CSP restritiva em `site/public/_headers`, sem CORS aberto.
+- O gerador de QR vem do jsDelivr (`qrcode-generator@1.4.4`). Para independencia total, baixe para `site/public/vendor/qrcode.js`, ajuste o `src` em `site/public/app.js` e retire o dominio da CSP em `site/public/_headers`.
 
 ## Limites conhecidos
 

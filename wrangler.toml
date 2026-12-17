@@ -1,19 +1,15 @@
-name = "vaga-segura"
+# Worker PRIVADO da API (nao tem endereco publico: so o Pages fala com ele).
+name = "vaga-segura-api"
 main = "worker.js"
 compatibility_date = "2025-09-01"   # pode atualizar para a data mais recente aceita pelo seu wrangler
-
-# Site (pasta public/) servido pela Cloudflare; so /api/* passa pelo Worker
-[assets]
-directory = "./public"
-binding = "ASSETS"
-run_worker_first = ["/api/*"]
+workers_dev = false                  # sem URL workers.dev: fica nos bastidores
 
 [[d1_databases]]
 binding = "DB"
 database_name = "excursao-db"
-database_id = "72e2f05b-6477-4705-8908-bfaea13ed9b5"  # vem do comando: npx wrangler d1 create excursao-db
+database_id = "72e2f05b-6477-4705-8908-bfaea13ed9b5"
 
-# Expira reservas nao pagas a cada 15 minutos
+# Expira reservas que perderam o prazo (a cada 15 minutos)
 [triggers]
 crons = ["*/15 * * * *"]
 

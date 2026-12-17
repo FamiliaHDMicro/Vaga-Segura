@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
+    "deploy:site": "wrangler pages deploy site/public --project-name vaga-segura",
     "deploy": "wrangler deploy",
     "db:local": "wrangler d1 execute excursao-db --local --file=./schema.sql",
     "db:remote": "wrangler d1 execute excursao-db --remote --file=./schema.sql",
