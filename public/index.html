@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vaga Segura - excursoes sem susto</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap"><h1>Vaga Segura</h1><p>Reserve sem pagar. So paga quando a excursao estiver confirmada.</p></div></header>
+<div class="wrap">
+  <nav class="tabs">
+    <button data-act="tab" data-tab="procurar" class="on">Procurar excursao</button>
+    <button data-act="tab" data-tab="robo">Robo</button>
+    <button data-act="tab" data-tab="adm">Organizador</button>
+  </nav>
+
+  <div id="ticketBox"></div>
+  <section id="tab-procurar">
+    <div class="card"><label for="q">Para onde voce quer ir?</label><input id="q" placeholder="Ex: Aparecida, Praia, Compras" autocomplete="off">
+      <p class="small">Voce paga pelo Mercado Pago. O QR so aparece depois que o pagamento for confirmado. Se a excursao nao bater o minimo de passageiros, devolvemos tudo.</p></div>
+    <div id="myTickets"></div>
+    <div id="list"></div><div id="detail"></div>
+  </section>
+
+  <section id="tab-robo" hidden>
+    <div class="card"><h2>Robo</h2><p class="small">Pergunte: "quanto custa", "tem vaga", "onde embarca", "que documento".</p>
+      <label for="bot_ex">Excursao</label><select id="bot_ex"></select>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form id="botForm" class="row"><input id="bot_msg" placeholder="Pergunte aqui..." autocomplete="off"><button class="big green fit">Enviar</button></form></div>
+  </section>
+
+  <section id="tab-adm" hidden>
+    <div class="card" id="loginBox"><h2>Entrar</h2><label for="tok">Codigo de acesso</label><input id="tok" type="password" autocomplete="off"><button class="big green" data-act="login">Entrar</button><p id="loginMsg" class="small"></p></div>
+    <div id="admArea" hidden></div>
+  </section>
+  <div id="flyer" hidden></div>
+</div>
+</body>
+</html>

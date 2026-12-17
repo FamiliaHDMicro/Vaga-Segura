@@ -1,0 +1,13 @@
+{
+  "name": "vaga-segura",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 execute excursao-db --local --file=./schema.sql",
+    "db:remote": "wrangler d1 execute excursao-db --remote --file=./schema.sql",
+    "test": "cp worker.js worker.mjs && node test/api.test.mjs; rm -f worker.mjs"
+  },
+  "devDependencies": { "wrangler": "^4" }
+}

@@ -1,0 +1,27 @@
+name = "vaga-segura"
+main = "worker.js"
+compatibility_date = "2025-09-01"   # pode atualizar para a data mais recente aceita pelo seu wrangler
+
+# Site (pasta public/) servido pela Cloudflare; so /api/* passa pelo Worker
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "excursao-db"
+database_id = "COLOQUE_O_ID_AQUI"   # vem do comando: npx wrangler d1 create excursao-db
+
+# Expira reservas nao pagas a cada 15 minutos
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Segredos (NAO ficam aqui). Use:
+#   npx wrangler secret put ADMIN_TOKEN
+#   npx wrangler secret put STAFF_TOKEN          (opcional: so faz check-in)
+#   npx wrangler secret put MP_ACCESS_TOKEN
+#   npx wrangler secret put MP_WEBHOOK_SECRET    (assinatura secreta do webhook, painel Mercado Pago)
+# Para testar sem Mercado Pago, crie .dev.vars com DEV_MODE=1 (nunca em producao).
+[vars]
+HOLD_MINUTES = "30"   # prazo da entrada para quem reserva depois da excursao confirmada
