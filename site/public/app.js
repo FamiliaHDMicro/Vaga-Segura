@@ -77,12 +77,12 @@ async function submitBook(form) {
     const e = excursions.find(x => x.id === form.dataset.id);
     const saved = JSON.parse(localStorage.getItem('tickets') || '[]').filter(t => t.id !== d.booking_id);
     saved.unshift({ id: d.booking_id, key: d.access_key, title: e ? e.title : 'Excursao' }); localStorage.setItem('tickets', JSON.stringify(saved.slice(0, 10)));
-    location.href = '/?ticket=' + d.booking_id + '.' + d.access_key;
+    location.href = '/app/?ticket=' + d.booking_id + '.' + d.access_key;
   } catch (e) { msg.textContent = e.message; btn.disabled = false; }
 }
 function myTickets() {
   const t = JSON.parse(localStorage.getItem('tickets') || '[]');
-  $('#myTickets').innerHTML = t.length ? `<div class="card"><b>Meus ingressos neste aparelho</b>${t.map(x => `<p><a href="/?ticket=${esc(x.id)}.${esc(x.key)}">${esc(x.title)}</a></p>`).join('')}</div>` : '';
+  $('#myTickets').innerHTML = t.length ? `<div class="card"><b>Meus ingressos neste aparelho</b>${t.map(x => `<p><a href="/app/?ticket=${esc(x.id)}.${esc(x.key)}">${esc(x.title)}</a></p>`).join('')}</div>` : '';
 }
 
 // ---------- ingresso ----------
