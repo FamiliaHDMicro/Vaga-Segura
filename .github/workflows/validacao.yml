@@ -1,0 +1,27 @@
+name: Validacao do Vaga Segura
+
+on:
+  push:
+    branches:
+      - redesign/site-app-2026-12-19
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Verificar sintaxe JavaScript
+        run: |
+          node --check worker.js
+          node --check site/public/app.js
+          node --check site/public/landing.js
+      - name: Executar testes da API
+        run: npm test
