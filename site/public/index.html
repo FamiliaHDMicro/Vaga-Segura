@@ -1,41 +1,12 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vaga Segura - excursoes sem susto</title>
-<link rel="stylesheet" href="/style.css">
-<script src="/app.js" defer></script>
-</head>
-<body>
-<header><div class="wrap"><h1>Vaga Segura</h1><p>Reserve sem pagar. So paga quando a excursao estiver confirmada.</p></div></header>
-<div class="wrap">
-  <nav class="tabs">
-    <button data-act="tab" data-tab="procurar" class="on">Procurar excursao</button>
-    <button data-act="tab" data-tab="robo">Robo</button>
-    <button data-act="tab" data-tab="adm">Organizador</button>
-  </nav>
-
-  <div id="ticketBox"></div>
-  <section id="tab-procurar">
-    <div class="card"><label for="q">Para onde voce quer ir?</label><input id="q" placeholder="Ex: Aparecida, Praia, Compras" autocomplete="off">
-      <p class="small">Voce paga pelo Mercado Pago. O QR so aparece depois que o pagamento for confirmado. Se a excursao nao bater o minimo de passageiros, devolvemos tudo.</p></div>
-    <div id="myTickets"></div>
-    <div id="list"></div><div id="detail"></div>
-  </section>
-
-  <section id="tab-robo" hidden>
-    <div class="card"><h2>Robo</h2><p class="small">Pergunte: "quanto custa", "tem vaga", "onde embarca", "que documento".</p>
-      <label for="bot_ex">Excursao</label><select id="bot_ex"></select>
-      <div class="chat" id="chat" aria-live="polite"></div>
-      <form id="botForm" class="row"><input id="bot_msg" placeholder="Pergunte aqui..." autocomplete="off"><button class="big green fit">Enviar</button></form></div>
-  </section>
-
-  <section id="tab-adm" hidden>
-    <div class="card" id="loginBox"><h2>Entrar</h2><label for="tok">Codigo de acesso</label><input id="tok" type="password" autocomplete="off"><button class="big green" data-act="login">Entrar</button><p id="loginMsg" class="small"></p></div>
-    <div id="admArea" hidden></div>
-  </section>
-  <div id="flyer" hidden></div>
-</div>
-</body>
-</html>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1728"><meta name="description" content="Organize excursões com pré-reservas, pagamentos acompanhados e controle de passageiros."><title>Vaga Segura | Excursões organizadas com clareza</title><link rel="stylesheet" href="/landing.css"><script src="/landing.js" defer></script></head>
+<body><header class="head"><div class="nav wrap"><a class="brand" href="/"><b>V</b> vaga<span>segura</span></a><nav><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#duvidas">Dúvidas</a></nav><a class="navbtn" href="/app/">Acessar aplicativo ↗</a><button class="menu" aria-label="Abrir menu" aria-expanded="false">☰</button></div></header>
+<main><section class="hero"><div class="wrap hero-grid"><div><small class="eyebrow">ORGANIZAÇÃO DE EXCURSÕES</small><h1>Excursões bem organizadas. <em>Viagens mais tranquilas.</em></h1><p class="lead">Um jeito mais claro de divulgar viagens, receber pré-reservas e acompanhar pagamentos e passageiros — do primeiro interessado ao embarque.</p><div class="actions"><a class="primary" href="/app/">Encontrar uma excursão <b>→</b></a><a class="link" href="#como">Entenda como funciona ↓</a></div><div class="proof">✓ <p><strong>Pré-reserva sem cobrança inicial</strong><br>O pagamento é solicitado quando o organizador abre as entradas.</p></div></div>
+<div class="visual"><div class="float top">● Gestão em um só lugar</div><div class="dash"><div class="dashhead"><div><small>VAGA SEGURA / VISÃO GERAL</small><h3>Painel da excursão</h3></div><label>EXEMPLO</label></div><div class="trip"><small>PRÓXIMA VIAGEM</small><strong>Um destino, novas histórias.</strong></div><div class="tripmeta"><b>Excursão demonstrativa</b><small>Prévia ilustrativa — não representa viagem real</small></div><div class="metrics"><div><small>Interessados</small><b>—</b><small>Pré-reservas</small></div><div><small>Vagas</small><b>—</b><small>Disponibilidade</small></div><div><small>Status</small><b class="word">Acompanhar</b><small>Etapa da viagem</small></div></div><div class="dashfoot">✓ <span><b>Informações organizadas</b><small>Consulte regras, prazos e detalhes.</small></span></div></div><div class="float bottom">Mais clareza em cada etapa ✦</div></div></div></section>
+<section class="strip"><div class="wrap stripin"><b>FEITO PARA FACILITAR</b><span>Pré-reservas</span><i></i><span>Pagamentos acompanhados</span><i></i><span>Ingressos com QR Code</span><i></i><span>Controle de embarque</span></div></section>
+<section class="section wrap" id="como"><div class="heading"><small class="eyebrow">SIMPLES EM CADA ETAPA</small><h2>Da intenção de viajar ao dia do embarque.</h2><p>Um processo organizado para que passageiros e organizadores saibam o que acontece em seguida.</p></div><div class="steps"><article><small>01</small><b>⌕</b><h3>Encontre a viagem</h3><p>Consulte destino, data, preço, local de saída e condições publicadas.</p></article><article><small>02</small><b>＋</b><h3>Faça a pré-reserva</h3><p>Registre seu interesse sem cobrança inicial e acompanhe a abertura das entradas.</p></article><article><small>03</small><b>▤</b><h3>Acompanhe o pagamento</h3><p>Quando autorizado pelo organizador, pague pelo fluxo disponibilizado.</p></article><article><small>04</small><b>✓</b><h3>Apresente seu ingresso</h3><p>Após o pagamento integral confirmado, consulte seu ingresso e QR Code.</p></article></div></section>
+<section class="features" id="recursos"><div class="wrap featuregrid"><div><small class="eyebrow">ORGANIZAÇÃO DE PONTA A PONTA</small><h2>Mais controle para quem organiza. Mais informação para quem viaja.</h2><p>Ferramentas para acompanhar as etapas da excursão e manter os dados importantes reunidos.</p><a class="darkbtn" href="/app/">Acessar o Vaga Segura →</a></div><div class="featurelist"><article><b>01</b><div><h3>Divulgação e pré-reservas</h3><p>Apresente os detalhes e reúna interessados antes de iniciar cobranças.</p></div></article><article><b>02</b><div><h3>Etapas e prazos de pagamento</h3><p>Organize abertura de entradas, confirmação e acompanhamento do saldo.</p></div></article><article><b>03</b><div><h3>Ingressos e embarque</h3><p>Consulte ingressos, QR Codes e recursos de conferência de passageiros.</p></div></article><article><b>04</b><div><h3>Prestação de contas</h3><p>Registre custos e acompanhe os valores lançados pelo organizador.</p></div></article></div></div></section>
+<section class="audience"><div class="wrap audiencein"><h2>Uma rotina mais organizada para diferentes excursões.</h2><p>Para organizadores independentes, grupos, agências e equipes que precisam divulgar viagens e acompanhar reservas em um só fluxo.</p></div></section>
+<section class="section wrap faq" id="duvidas"><div><small class="eyebrow">DÚVIDAS FREQUENTES</small><h2>Antes de reservar, saiba como funciona.</h2><p>As condições específicas de cada viagem são apresentadas pelo organizador.</p></div><div class="faqs"><details><summary>A pré-reserva tem cobrança?</summary><p>Não. Ela registra o interesse. A cobrança começa somente quando o organizador abre as entradas.</p></details><details><summary>Quando recebo meu QR Code?</summary><p>O QR Code é disponibilizado depois que o pagamento integral é confirmado.</p></details><details><summary>E se a excursão não atingir o mínimo?</summary><p>Consulte os termos apresentados antes de aceitar a reserva. Eles informam as condições de confirmação e devolução.</p></details><details><summary>Como falo com o organizador?</summary><p>Os dados de contato e as orientações são apresentados nas informações da excursão.</p></details></div></section>
+<section class="cta"><div class="wrap ctain"><div><small class="eyebrow">SUA PRÓXIMA VIAGEM COMEÇA AQUI</small><h2>Encontre sua excursão.</h2><p>Consulte as viagens disponíveis e veja os detalhes antes de reservar.</p></div><a class="primary" href="/app/">Ir para o aplicativo →</a></div></section></main>
+<footer><div class="wrap foot"><a class="brand" href="/"><b>V</b> vaga<span>segura</span></a><p>Organização e informação para cada etapa da viagem.</p><a href="/app/">Acessar aplicativo ↗</a></div><div class="wrap copy">© <span id="year">2026</span> Vaga Segura. Consulte os termos de cada excursão.</div></footer></body></html>
